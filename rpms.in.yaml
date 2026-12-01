@@ -1,0 +1,43 @@
+# RPMs installed by the Dockerfile. All its stages use the same base image, so a single lock file
+# resolved against the runtime stage fits all of them. Konflux prefetches them for the hermetic
+# build from rpms.lock.yaml. Regenerate the lock file after changing this file or the base image:
+#   rpm-lockfile-prototype rpms.in.yaml
+contentOrigin:
+  # Repository IDs must match Red Hat's repository-to-cpe.json mapping, which Conforma checks:
+  # https://security.access.redhat.com/data/metrics/repository-to-cpe.json
+  # The source repositories provide the SRPMs for the source image and the bash build.
+  repos:
+    - repoid: ubi-10-for-$basearch-baseos-rpms
+      baseurl: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/$basearch/baseos/os
+    - repoid: ubi-10-for-$basearch-baseos-source-rpms
+      baseurl: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/$basearch/baseos/source/SRPMS
+    - repoid: ubi-10-for-$basearch-appstream-rpms
+      baseurl: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/$basearch/appstream/os
+    - repoid: ubi-10-for-$basearch-appstream-source-rpms
+      baseurl: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/$basearch/appstream/source/SRPMS
+packages:
+  # runtime stage: tools for the migration scripts
+  - diffutils
+  - git-core
+  - gzip
+  - jq
+  - tar
+  - which
+  # base and bash-build stages
+  - autoconf
+  - gcc
+  - make
+  - ncurses-devel
+  - patch
+# bash is already in the base image. Listing it puts its SRPM, which the bash-build stage builds
+# from, into the lock file.
+reinstallPackages:
+  - bash
+# Matches --setopt=install_weak_deps=0 in the Dockerfile. Weak dependencies would add e.g. systemd.
+installWeakDeps: false
+arches:
+  - x86_64
+context:
+  containerfile:
+    file: Dockerfile
+    stageName: runtime

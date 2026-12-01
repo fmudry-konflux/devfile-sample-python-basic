@@ -24,7 +24,15 @@ spec:
   - name: output-image
     value: quay.io/redhat-user-workloads-stage/fmudry-tenant/devfile-sample-python-basic-b85b2:{{revision}}
   - name: dockerfile
-    value: /docker/Dockerfile
+    value: Dockerfile
+  - name: path-context
+    value: .
+  - name: hermetic
+    value: "true"
+  - name: prefetch-input
+    value: '[{"type": "pip"}, {"type": "rpm"}, {"type": "generic"}]'
+  - name: build-source-image
+    value: "true"
   pipelineSpec:
     description: |
       This pipeline is ideal for building container images from a Containerfile while maintaining trust after pipeline customization.
