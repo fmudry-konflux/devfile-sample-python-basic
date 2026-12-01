@@ -1,3 +1,21 @@
+# Cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.tox/
 
-.odo/env
-.odo/odo-file-index.json
+# Environments
+.env
+.venv/
+venv/
+
+# Packaging
+*.egg-info/
+build/
+dist/
+
+# Coverage
+.coverage
+coverage.xml
+htmlcov/

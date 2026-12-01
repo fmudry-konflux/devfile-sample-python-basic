@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+codecov:
+  require_ci_to_pass: true
+
+ignore:
+  - "hack/integration-test/**" # integration test scripts
+
+coverage:
+  status:
+    project:
+      default:
+        target: auto
+        threshold: 1%
+        informational: true
+    patch:
+      default:
+        target: 85%
+        informational: false
+
+flags:
+  unit-tests:
+    carryforward: true
+
+comment:
+  layout: "reach,diff,flags,files,footer"
+  require_changes: true
